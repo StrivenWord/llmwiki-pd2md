@@ -1,0 +1,8 @@
+created: 20260727163455055
+modified: 20260727164222835
+tags: about-twillm human-written dsa-document-management
+title: Directories are ignored
+
+Like Obsidian, twillm appears to be recursively including and indexing all the Markdown files in the vault's main directory and in all sub-directories. Unlike Obsidian, the TiddlyWiki interface doesn't show the filesystem tree. If using folders in any organizational scheme in the vault, you would need to represent that in TiddlyWiki somehow, i.e., through Tiddler name.
+
+For the [[PDF-to-Markdown Pipeline]], this means converted academic papers can be organized into subdirectories (e.g., by topic, author, or date) and will still be indexed. The [[DSA Document Management]] strategy should account for this by using consistent naming conventions and tags rather than relying on folder structure alone.

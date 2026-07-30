@@ -1,0 +1,67 @@
+created: 20260727190000000
+modified: 20260727190000000
+tags: Log dsa-document-management
+title: Log - 2026-07-27 - PyMuPDF4LLM and ONNX Runtime notes
+type: text/vnd.tiddlywiki
+
+## User Query
+
+"Research and ideate a new query to add content to this LLM wiki. I want comprehensive notes about the utilization and pragmatic deployment of `pymupdf4llm`, including its dependencies such as the Onnx Runtime and its hardware compatibility and utilization. If there's any practical API, explain or demonstrate it. Be sure to link to definitive external sources."
+
+## Generated Notes
+
+### New Content
+- [[PyMuPDF4LLM]] -- Anchor note: full API spec (`to_markdown` parameters, `to_json`, `to_text`, `LlamaMarkdownReader`, `use_layout`, `IdentifyHeaders`/`TocHeaders`), dependency stack, OCR system (hybrid strategy, plugin selection order, custom `ocr_function`, `analyze_page()`), usage patterns (basic, page subset, image extraction, RAG chunking, LangChain, LlamaIndex, batch loop), performance claims, licensing. All examples sourced from official RTD documentation.
+- [[PyMuPDF Layout]] -- GNN layout analysis module: trained on PDF internals (not rendered images), CPU-only design, platform wheels, `use_layout()` toggle, legacy-mode header detection, PolyForm Noncommercial license implications for commercial deployment.
+- [[ONNX Runtime]] -- Microsoft's inference engine: Execution Provider framework, full hardware compatibility matrix (CPU, CUDA 12/13 + cuDNN 9, DirectML, CoreML, OpenVINO, TensorRT, CANN, QNN, XNNPACK), package variants (`onnxruntime`, `onnxruntime-gpu`, `onnxruntime-directml`), session options, practical relevance to the PDF pipeline.
+- [[RapidOCR]] -- PaddleOCR→ONNX conversion lineage, package situation (`rapidocr` unified vs `rapidocr_onnxruntime` legacy), three-stage OCR pipeline (detection → orientation → recognition), role in PyMuPDF4LLM (plugin preference order, `rapidtess_api` hybrid), hardware utilization via ONNX Runtime EPs.
+
+### Updated Content
+- [[PDF Conversion Tools]] -- Expanded "PyMuPDF (fitz)" entry to point to [[PyMuPDF4LLM]] as the high-level tool; added full PyMuPDF4LLM section with dependency cross-references; added academic context from Santos et al. (2026) benchmark.
+- [[PDF-to-Markdown Pipeline]] -- Added "Primary Tool: PyMuPDF4LLM" section with links to all four new notes.
+- [[Index]] -- Added "PDF Conversion — PyMuPDF Stack" section; updated tag index with new tags (`ocr`, `onnx-runtime`, `hardware`, `api`, `licensing`, `tools`, `python`); updated directory structure.
+
+## Research Sources
+
+All content verified against definitive external sources:
+- PyMuPDF4LLM RTD documentation: https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/
+- PyMuPDF4LLM API reference: https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/api.html
+- PyMuPDF4LLM OCR plugins: https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/ocr-plugins.html
+- PyMuPDF4LLM GitHub: https://github.com/pymupdf/pymupdf4llm
+- PyMuPDF4LLM PyPI: https://pypi.org/project/pymupdf4llm/
+- PyMuPDF Layout PyPI: https://pypi.org/project/pymupdf-layout/
+- ONNX Runtime docs: https://onnxruntime.ai/docs/install/
+- ONNX Runtime Execution Providers: https://onnxruntime.ai/docs/execution-providers/
+- ONNX Runtime CUDA EP: https://github.com/microsoft/onnxruntime/blob/gh-pages/docs/execution-providers/CUDA-ExecutionProvider.md
+- ONNX Runtime DirectML EP: https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html
+- ONNX Runtime CoreML EP: https://onnxruntime.ai/docs/execution-providers/CoreML-ExecutionProvider.html
+- ONNX Runtime PyPI: https://pypi.org/project/onnxruntime/
+- RapidOCR GitHub: https://github.com/RapidAI/RapidOCR
+- RapidOCR PyPI: https://pypi.org/project/rapidocr-onnxruntime/
+- RapidOCR docs: https://rapidai.github.io/RapidOCRDocs/main/
+- Santos et al. (2026) "From PDF to RAG-Ready": https://arxiv.org/abs/2604.04948
+
+## Hypertextual Implementation Decisions
+
+1. **Four-note granularity**: Split the PyMuPDF stack into four atomic notes (PyMuPDF4LLM, PyMuPDF Layout, ONNX Runtime, RapidOCR) rather than one monolithic document. This maximizes hypertext linking and follows the LLM-wiki concept of atomic, composable knowledge units.
+
+2. **No live demo**: Per user instruction, no packages were installed on the local machine. All API examples are sourced verbatim from official documentation and specced out with full parameter tables.
+
+3. **Dependency chain clarity**: The dependency stack diagram in [[PyMuPDF4LLM]] makes explicit that pymupdf-layout uses GNN on PDF internals (not ONNX Runtime), while RapidOCR uses ONNX Runtime for OCR. This prevents the common misconception that the layout module itself requires ONNX.
+
+4. **Licensing prominence**: Both [[PyMuPDF4LLM]] and [[PyMuPDF Layout]] have dual licenses with commercial implications. The PyMuPDF Layout note includes a dedicated "Licensing Implications" section flagging the PolyForm Noncommercial restriction, which is relevant for any future commercial deployment of the [[DSA Document Management]] pipeline.
+
+5. **Academic grounding**: The [[PDF Conversion Tools]] note now references the Santos et al. (2026) benchmark from the project's `pdf-llm-sources.bib`, situating PyMuPDF4LLM in the comparative literature and noting the gap (PyMuPDF4LLM was not included in that study).
+
+6. **Cross-linking density**: Each new note links back to [[PDF-to-Markdown Pipeline]] and [[PDF Conversion Tools]]. The four stack notes are fully interlinked. Light connections to demo ML content: [[PyMuPDF Layout]] links to [[Transformer]] (architectural contrast: GNN-on-structured-data vs vision-transformer-on-images); [[ONNX Runtime]] links to [[Inference]] (ONNX Runtime is an inference engine).
+
+## Vault State
+
+The vault now has a comprehensive technical foundation for the PDF conversion pipeline:
+- **Tool-level documentation**: Full API spec for PyMuPDF4LLM with all parameters, usage patterns, and integration examples
+- **Dependency documentation**: ONNX Runtime hardware matrix and RapidOCR pipeline details
+- **Licensing awareness**: Clear documentation of AGPL-3.0 and PolyForm Noncommercial implications
+- **Academic context**: Santos et al. (2026) benchmark referenced for comparative evaluation
+- **Hypertext structure**: Dense cross-referencing between all pipeline notes, demo content, and organizational notes
+
+The vault is ready to receive actual converted academic papers. The next logical expansion would be: (a) adding notes on specific OCR engines (Tesseract configuration, language packs), (b) creating a note on RAG pipeline architecture (chunking strategies, embedding models, vector stores), or (c) documenting a specific paper conversion workflow with real output.

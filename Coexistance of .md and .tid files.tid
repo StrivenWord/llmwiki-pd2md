@@ -1,0 +1,8 @@
+created: 20260727164339964
+modified: 20260727165120133
+tags: about-twillm human-written dsa-document-management
+title: Coexistance of .md and .tid files
+
+Twillm allows both regular Markdown files and TiddlyWiki's native .tid files to co-exist within the vault directory (or [[subdirectories|Directories are ignored]]). When creating a new note using TiddlyWiki, it will be represented within the vault filesystem as either .md or .tid, depending on whether the type is `text/vnd.tiddlywiki` or `text/markdown`. They can be created as one or the other by clicking either of the first two icons beneath the sub-title on the right-hand sidebar.
+
+This dual-format capability is relevant to the [[PDF-to-Markdown Pipeline]]: converted PDFs will typically land as `.md` files, while [[Log]] entries and wiki-structural tiddlers are better suited to `.tid` format with wikitext transclusion support.

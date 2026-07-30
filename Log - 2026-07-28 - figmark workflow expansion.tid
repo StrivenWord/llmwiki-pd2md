@@ -1,0 +1,63 @@
+created: 20260728183000000
+modified: 20260728183000000
+tags: Log dsa-document-management
+title: Log - 2026-07-28 - figmark workflow expansion
+type: text/vnd.tiddlywiki
+
+## User Query
+
+"Now plan an expansion to the vault describing a workflow based on `figmark`: https://github.com/Ztein/figmark"
+
+On being presented with a plan, the user expanded the scope: "More-or-less do that. The goal is to make Figmark more visible in users' experience of the wiki. Also edit the whole wiki to correspond better to the hypertextual integration of Karpathy's LLM Wiki paradigm. In his writeup in his GitHub Gist, Karpathy uses the example of Tolkien Gateway (tolkiengateway.net) as a mature, well hypertextualized wiki. Look at Tolkien Gateway and structure this wiki accordingly. Be sure that content presenting all the researched workflows is easy to follow, cross navigable, and front and center."
+
+## Reference Models Studied
+
+- **Karpathy's LLM Wiki gist** — persistent compounding wiki; index.md as content catalogue; log as chronological record; lint passes for orphans, missing cross-references, and concepts lacking pages.
+- **Tolkien Gateway main page** — portal grid as the entry experience; featured-content section; dense ·-separated category browse lists; navbox-style footers binding article families.
+
+## Research and Lint Pass
+
+- Fetched today's figmark README (install, `config.yaml` surface, output anatomy, caching, `/v1/convert` JSON contract, Mistral-OCR-compatible `/v1/ocr`, known limitations) — substantially more operational detail than the vault's mirrored capture.
+- Ran a scripted link-graph audit over all 68 tiddlers: found 4 case-broken `[[index]]` links in log tiddlers, one `[[Draft of 'New Tiddler']]` link to a draft no longer present, one orphan (the agentpdf log tiddler, reached only by transclusion), and a duplicated pdftotext block in [[PDF Conversion Tools]].
+
+## Generated Notes (3)
+
+- [[Conversion Workflows]] — **The workflow portal**, and the new front door of the wiki. Compares all six researched workflows in a choosing-table (best-for, stack, locality, determinism), presents each with steps and drill-down links, and adds guided reading paths (new-to-project, choosing tools, figures-are-your-problem, reproducible run).
+- [[Figmark Workflow]] — Operational CLI workflow: installation, `config.yaml` keys mapped to recipe concerns, output anatomy (`output/<name>/`, `figures.json` provenance manifest, description cache), pipeline internals, the determinism mitigation stack (pinned model + temperature 0 + disk cache) answering the recipe's nondeterminism table, known limitations mapped to the DSA corpus, and a recipe-schema integration sketch.
+- [[Figmark Service Mode]] — Containerized deployment: GHCR images and compose, non-root/read-only/Trivy-gated posture, `/v1/convert` inline JSON contract (page markers, usage, honest-null cost), the four-call Mistral-OCR flow for LibreChat with contract-honest 422s, and the interoperability significance for a local RAG stack.
+
+## Updated Content (10 vault notes)
+
+- [[Figmark]] — "Operational follow-up" vault addendum linking the two new notes (mirrored capture body untouched); `workflow` tag added.
+- [[Figure-Aware PDF Extraction]] — description-based section now routes to [[Figmark Workflow]].
+- [[Recipe-Driven PDF Conversion]] — figmark added to the recipe converter list; description disk-cache documented as the determinism mitigation; navbox.
+- [[PDF-to-Markdown Pipeline]] — banner pointing to the portal; new "Enrichment: Figmark" subsection under Tools and Approaches; navbox.
+- [[PDF Conversion Tools]] — Figmark entry expanded (cache strength, service/backend best-for, links to both new notes); duplicated pdftotext block removed (lint).
+- [[Best-Source-First Document Conversion]] — figure-aware enrichment added to the born-digital routing tier; navbox.
+- [[Agent-Tuned PDF Conversion]] — portal link; navbox.
+- [[DSA Document Management]] — portal link in Related Concepts.
+- [[Index]] — Full restructure: workflows section first, Featured-Figmark section, Browse-by-Theme dense link lists, updated tag index (`workflow`, `figure-extraction`, `air-gapped-llm`) and directory structure; broken draft entry removed.
+- [[Log]] — transclusion of this entry.
+- Log lint: `[[index]]` → `[[Index]]` in four log tiddlers; nonexistent draft tiddler unlinked.
+
+## Platform Change (1)
+
+- `$:/DefaultTiddlers` (in `twillm-wiki/tiddlers/`) — now opens [[Conversion Workflows]], [[Index]], [[pdf2md Project]]: the workflow portal is literally the first thing a reader sees at http://localhost:8080.
+
+## Hypertextual Implementation Decisions
+
+1. **Portal pattern from Tolkien Gateway**: the main-page experience was split into a *presentation* layer ([[Conversion Workflows]] — curated comparison, reading paths) and a *catalogue* layer ([[Index]] — complete, every tiddler listed). TG's portal grid became the workflows table; its "Featured" section became the Featured-Figmark block; its "Discover" category lists became Browse by Theme.
+
+2. **Navbox footers**: a standardized "Workflows:" footer (dot-separated, plain-link form that renders in both TiddlyWiki and Obsidian) now binds the seven workflow-family tiddlers, mirroring TG navboxes. Tool and methodology notes keep their prose "Related Concepts" sections.
+
+3. **Figmark surfaced at every entry point**: default tiddlers, index top-section, featured block, pipeline "Enrichment" subsection, tools comparison, recipe converter list, routing tier, and the workflow navbox — while the mirrored research capture was preserved and only *added* to.
+
+4. **Workflow vs. service split**: CLI operation and container deployment are separate atomic notes (different audiences: corpus runner vs. stack deployer), cross-linked and both children of the [[Figmark]] concept note.
+
+5. **Lint as ongoing practice**: the link audit is scripted (`/tmp/opencode/vault_link_audit.py`) and re-runnable; remaining "broken" links are deliberate inline-code examples in the human-written syntax notes and were left untouched.
+
+6. **Static-render break found and fixed**: verification via `npm run build` exposed a pre-existing hard crash (`inline rule didn't increment state.pos` in markdown-it-sub) that broke static rendering of the entire wiki. Bisection isolated it to [[Tesseract OCR]], where two bare `~` characters in one list block formed a subscript pair. Fixed by escaping both (`\~`); `npm test` (13/13) and `npm run build` (64 pages) now pass.
+
+## Vault State
+
+71 content tiddlers (was 68): the vault now has a front door. A reader landing at the wiki sees the workflow comparison first; every workflow is one hop from its tools, its methodology, its evaluation criteria, and its literature evidence. Figmark has grown from a single research capture into a four-note cluster (concept, methodology, CLI workflow, service deployment) woven into the pipeline, recipe, routing, and licensing notes. Next logical expansions: (1) recipe + gold-corpus directory schemas as vault notes, (2) an Elicit product note to complete the managed-knowledge comparison, (3) OmniDocBench literature note, (4) navbox footers for the tool and literature families if the pattern proves useful.

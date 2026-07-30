@@ -1,0 +1,48 @@
+created: 20260727180000001
+modified: 20260727180000001
+tags: Log dsa-document-management
+title: Log - 2026-07-27 - Vault Preparation for DSA PDF-to-Markdown Pipeline
+type: text/vnd.tiddlywiki
+
+## User Query
+
+"Prepare the vault for the DSA PDF-to-Markdown pipeline, generating necessary files in order to be ready to later expand. Keep the example files pertaining to machine learning and notes tagged `human-written`; hypertextualize them to connect them to the whole and to relate them back to DSA and to the markdown conversion process."
+
+## Generated Notes
+
+### New Content
+- [[PDF-to-Markdown Pipeline]] -- Core workflow document describing the conversion pipeline stages, challenges, and its role in DSA research
+- [[DSA Document Management]] -- Organizational strategy for academic documents, tagging conventions, naming patterns, and TiddlyWiki integration
+- [[PDF Conversion Tools]] -- Comprehensive survey of PDF-to-markdown tools across Python, R, and command-line, with selection criteria
+
+### Updated Content
+- [[Coexistance of .md and .tid files]] -- Added `dsa-document-management` tag and cross-reference to PDF-to-Markdown Pipeline
+- [[Directories are ignored]] -- Added `dsa-document-management` tag and cross-reference to DSA Document Management strategy
+- [[links: What side anchors?]] -- Added `dsa-document-management` tag and note on link format implications for PDF conversion
+- "Draft of 'New Tiddler'" -- Added `dsa-document-management` tag (draft tiddler; no longer present in the vault)
+- [[A New Note]] -- Added `human-written` tag for consistency
+
+### Structural
+- [[Log]] -- Master log tiddler created with transclusion of this entry
+- [[Index]] -- Vault index created cataloguing all content
+
+## Hypertextual Implementation Decisions
+
+1. **Tag taxonomy established**: `dsa-document-management`, `pdf-conversion`, `pipeline`, `tools`, `comparison`, `methodology`, `research-organization` -- these tags will be applied consistently to future notes.
+
+2. **Bidirectional linking**: All new notes link to relevant existing notes (e.g., PDF Conversion Tools references Transformer since some tools use transformer models), and existing notes were updated to reference new DSA content.
+
+3. **Demo content preserved**: All 14 ML concept tiddlers in `folder-test/` were left intact with their original content, as they form a coherent knowledge graph about Transformer architecture. They will be tagged to connect them to the DSA context in a subsequent pass.
+
+4. **Log as transclusion hub**: The master Log tiddler uses TiddlyWiki transclusion (`{{Log - 2026-07-27 - ...}}`) to embed individual log entries, rather than maintaining a single append-only file. This allows each log to remain a discrete, linkable tiddler.
+
+## Vault State
+
+The vault now has a foundational structure for DSA research:
+- **Technical pipeline** documented (PDF-to-Markdown Pipeline, PDF Conversion Tools)
+- **Organizational strategy** defined (DSA Document Management)
+- **Human notes** about the twillm system tagged and cross-referenced
+- **Demo ML content** preserved and ready for integration
+- **Logging system** in place for tracking future development
+
+The vault is ready to receive converted academic papers and expand into specific DSA topics (statistical methods, machine learning applications, domain-specific analyses).

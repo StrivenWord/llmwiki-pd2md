@@ -1,0 +1,103 @@
+created: 20260727200000000
+modified: 20260727200000000
+tags: Log dsa-document-management
+title: Log - 2026-07-27 - pdf2md repository integration
+type: text/vnd.tiddlywiki
+
+## User Query
+
+"Now, incorporate the surrounding information regarding `pdf2md` into the vault. The contents of the working directory outside of @vault/ includes the pdf2md repo. Integrate it thoroughly into the existing content."
+
+The user further specified: "Mirror nearly verbatim" for source documents, and "create an explanation document to tell researchers what `pdf2md` is."
+
+## Generated Notes
+
+### Project and Repository (2 notes)
+- [[pdf2md Project]] — "Explanation document to tell researchers what pdf2md is." Distinguishes the pdf2md research programme (PDF-to-Markdown for TDAC-AC) from the twillm software (TiddlyWiki vault server). Documents the two meanings of "pdf2md," the programme's design decisions, open questions, and relation to tdac-ac.
+- [[pdf2md Repository Map]] — Directory layout map, component relationships, data-flow diagram showing template-wiki → twillm-wiki → vault interactions, and important technical distinctions.
+
+### Mirrored Research (3 notes, near-verbatim)
+- [[pdf2md Onboarding and Synthesis Brief]] — Canonical programme brief (2026-07-17). Near-verbatim mirror of root `pdf2md-onboarding-brief.md` with normalized vault frontmatter, wikilinks, and qualifying caveats on determinism claims. Covers PDF origins, conversion challenges, tool landscape, recipe pipeline design, and toolkit paper outline.
+- [[Figmark]] — Research capture mirror of `2026-07-22-figmark-figure-aware.md`. Figure-aware extraction tool: AI-generated figure descriptions, vector-diagram reconstruction, `figures.json` provenance manifest.
+- [[PDF Oxide]] — Research capture mirror of `2026-07-22-pdf-oxide-local-extraction.md`. Rust-core deterministic extraction: local MCP server, MIT/Apache-2.0 licensing, base-layer extraction philosophy.
+
+### Methodology Notes (8 notes)
+- [[PDF Document Model]] — What PDF is as a data format: objects, layout vs. semantics, tagged PDF qualification.
+- [[PDF Extraction Failure Modes]] — Taxonomy: reading order, tables, figures, equations, OCR, and the interpretive ceiling.
+- [[PDF Conversion Evaluation]] — Framework: structural fidelity, content fidelity, downstream task parity, reference benchmarks.
+- [[Recipe-Driven PDF Conversion]] — Reproducibility contract: recipes, determinism qualification, output frontmatter, directory architecture.
+- [[Gold-Standard PDF Conversion Corpus]] — Hand-curated validation set: sampling, reference Markdown, leakage control.
+- [[Best-Source-First Document Conversion]] — LaTeX→born-digital→scanned routing strategy with efficiency methods.
+- [[Owned Markdown versus Managed Knowledge]] — Core design trade: convert-and-own vs. query-and-rent with cost-shape comparison.
+- [[PDF Converter Licensing]] — AGPL, PolyForm, MIT, Apache-2.0 licensing comparison with deployment guidance.
+
+### Literature Notes (8 notes, one per bibliography entry)
+- [[From PDF to RAG-Ready]] — Santos et al. (2026). Converter comparison; data-prep dominance finding.
+- [[Benchmarking Vision-Language Models for French PDF-to-Markdown Conversion]] — Rigal et al. (2026). Presentation-invariant evaluation.
+- [[Meet Your New Client]] — Simmering et al. (2025). Chart/diagram information loss.
+- [[AI-Friendly LaTeX]] — Verhoeff (2026). LaTeX→Markdown preprocessing pipeline.
+- [[Accelerating End-to-End PDF to Markdown Conversion Through Assisted Generation]] — Duan (2026). Copy Lookup Decoding.
+- [[Layout-Aware Text Editing for Efficient Transformation of Academic PDFs to Markdown]] — Duan (2026). EditTrans.
+- [[Rxiv-Maker]] — Saraiva et al. (2026). MD→PDF reproducible manuscript engine.
+- [[PaperQA2]] — FutureHouse. Agentic RAG system.
+
+### Platform Documentation (6 notes)
+- [[twillm Architecture]] — Runtime design: CLI, template materialization, dynamic store, plugin architecture, limitations.
+- [[twillm CLI]] — Command-line interface: vault detection, plugin arguments, passthrough, npm scripts, limitations.
+- [[twillm Dynamic Store]] — Filesystem watching, save filter, relative paths, persistence model, file format selection.
+- [[TiddlyWiki Frontmatter Round-Trip]] — YAML deserializer/serializer behaviour, consequences for vault authors.
+- [[TiddlyWiki Title and Filename Identity]] — Title precedence, filename sanitization, namespace flattening, collision risks.
+- [[twillm Testing and CI]] — Smoke test coverage, upstream drift detection, test gaps.
+
+### Supporting Notes (3 notes)
+- [[PyMuPDF]] — Resolves the existing broken `[[PyMuPDF]]` link from [[PyMuPDF4LLM]]; distinguishes low-level engine from high-level wrapper.
+- [[Figure-Aware PDF Extraction]] — General methodology note distinct from the Figmark product note.
+- [[pdf2md Sources]] — Bibliography hub cataloguing all sources with DOIs, linking to atomic literature notes.
+
+### Updated Content
+- [[PDF Conversion Tools]] — Added PDF Oxide, Figmark; expanded licensing references; added project-context links.
+- [[PDF-to-Markdown Pipeline]] — Expanded Related Concepts with all new methodology, evaluation, and project notes.
+- [[DSA Document Management]] — Updated TiddlyWiki section to reference twillm architecture notes; expanded related concepts.
+- [[PyMuPDF4LLM]] — Expanded Related Concepts with new project, licensing, figure-extraction, and recipe notes.
+- [[Index]] — Full rewrite: 6 new sections (pdf2md Project, Complementary Tools, Evaluation & Methodology, Literature Notes, twillm Architecture, Key Platform Properties), expanded tag index, updated directory structure.
+- [[Log]] — Added transclusion of this log entry.
+
+### Source Treatment
+All root research documents (`pdf2md-onboarding-brief.md`, `2026-07-22-figmark-figure-aware.md`, `2026-07-22-pdf-oxide-local-extraction.md`) were mirrored nearly verbatim into the vault with:
+- Normalized YAML frontmatter (array tags, no `type` field)
+- `source_file`, `source_date`, `source_status` provenance fields
+- Wikilinks replacing filename-style links
+- Qualifying caveats where source claims required nuance (PDF semantics, determinism)
+- Machine-specific Zotero paths omitted from bibliography notes
+- No modifications to the root files themselves
+
+## Hypertextual Implementation Decisions
+
+1. **Two meanings of "pdf2md" clarified**: The project note distinguishes the research programme (Stage 4 PDF→MD for TDAC-AC) from the implemented twillm software. This resolves the name collision between directory name and npm package name.
+
+2. **Near-verbatim mirror with caveats**: Research captures were mirrored with fidelity to the original, but important claims received qualifying caveats: "PDF has no semantics" now notes tagged PDF exists in the standard; "deterministic output" is now scoped to deterministic pipeline stages only; the PyMuPDF4LLM recommendation acknowledges it was not evaluated by the cited Santos benchmark.
+
+3. **Methodology extracted from the brief**: The onboarding brief contains reusable methodology (evaluation frameworks, recipe schemas, routing strategies, licensing comparisons) that was extracted into separate atomic notes rather than left embedded in a dated programme document.
+
+4. **Every bibliography entry has a note**: All 8 entries in `pdf-llm-sources.bib` have atomic literature notes with DOIs, summaries, and explicit relevance-to-pdf2md sections cross-linked to methodology notes.
+
+5. **twillm platform documentation**: The platform was documented as a set of atomic technical notes covering architecture, CLI, persistence, frontmatter serialization, title identity, and testing. This connects the "how the vault is served" to the "what the vault contains."
+
+6. **Resolved broken link**: The [[PyMuPDF]] note fixes the broken wikilink from [[PyMuPDF4LLM]] and distinguishes the low-level PDF engine from the high-level conversion wrapper.
+
+7. **Dense cross-linking**: Every new note links to at least three existing notes. The index provides tag-based and section-based navigation. Literature notes link to methodology notes. Tool notes link to evaluation notes. Platform notes link to content notes.
+
+## Vault State
+
+The vault now integrates all surrounding repository knowledge:
+- **Project identity**: What pdf2md is, what twillm is, and how they relate
+- **Canonical programme brief**: Mirrored and hyperlinked
+- **Tool captures**: Figmark and PDF Oxide documented
+- **Methodology**: 8 notes covering evaluation, recipes, routing, licensing
+- **Literature**: 8 atomic paper notes with full bibliographic data
+- **Platform**: 6 notes documenting the software that serves the vault
+- **Supporting**: PyMuPDF fix, figure-aware extraction methodology, sources hub
+
+The vault is now self-contained — a new researcher can understand what the pdf2md project is, what tools it considers, how it evaluates them, what the literature says, and how the vault platform works, without reading files outside the vault.
+
+The next logical expansion: (1) OmniDocBench literature note, (2) Elicit product/architecture note, (3) LaTeX-to-Markdown workflow note based on Verhoeff's tooling, (4) creating the recipe and gold-corpus directories and initial schemas as vault notes.

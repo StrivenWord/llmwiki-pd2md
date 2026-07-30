@@ -1,0 +1,17 @@
+created: 20260727180000000
+modified: 20260728183000000
+tags: log dsa-document-management
+title: Log
+type: text/vnd.tiddlywiki
+
+This tiddler serves as the master log for all vault development activities. Each entry below documents a note generation session, summarizing the user's query, listing generated notes, and explaining hypertextual implementation decisions.
+
+{{Log - 2026-07-28 - figmark workflow expansion}}
+
+{{Log - 2026-07-27 - agentpdf and core libraries}}
+
+{{Log - 2026-07-27 - pdf2md repository integration}}
+
+{{Log - 2026-07-27 - PyMuPDF4LLM and ONNX Runtime notes}}
+
+{{Log - 2026-07-27 - Vault Preparation for DSA PDF-to-Markdown Pipeline}}

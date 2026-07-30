@@ -1,0 +1,61 @@
+created: 20260727210000000
+modified: 20260727210000000
+tags: Log dsa-document-management
+title: Log - 2026-07-27 - agentpdf and core libraries
+type: text/vnd.tiddlywiki
+
+## User Query
+
+"There is another project on the current system located at ~/misc-dev/cpp-container. That project is related to this one, a demonstration of an option of using the core open source C++ utilities. Read its AGENTS file and review its code if necessary, then add a description of its core concept as well as of `Poppler`, `Tesseract`, and `Leptonica` to the current twillm vault."
+
+## Generated Notes
+
+### Agentpdf Project (4 notes)
+- [[Agentpdf]] — Project overview: C++20 academic-PDF-to-Markdown converter, iterative agent-operated heuristic loop, Python-REPL-inspired interactive console, fully local processing. Documents the relationship to the [[pdf2md Project]] and the vault's pipeline research.
+- [[Agent-Tuned PDF Conversion]] — General methodology note: the inspect-adjust-rerun pattern generalized from Agentpdf's implementation. Links the methodology to [[Recipe-Driven PDF Conversion]] as a superset, and documents the agent-operated loop for both humans and automated agents.
+- [[Agentpdf Architecture]] — Full implemented pipeline: DOM types, CLI/REPL interfaces, JSON heuristics and page overrides, Poppler extraction, layout candidates, Leptonica analysis (TBW), OCR gate, paragraph/heading/footnote assembly, Markdown rendering. Distinguishes implemented behaviour from charter intent.
+- [[Agentpdf Limitations]] — Code-review catalogue: dead settings (`ocr_workers`, `skew_tolerance_deg`, `min_text_quality`), discarded Leptonica results, scaffolded-but-unimplemented tables/lists, fixture-specific layout detection, missing LICENSE file, lack of pinning/reproducibility metadata, potential pixel-format bug, and documentation drift.
+
+### Core Libraries (3 notes)
+- [[Poppler]] — PDF rendering library (GPL-family): xpdf-derived, multiple frontends (C++, GLib, Qt5/6), roles in Agentpdf (opening, text boxes, flow/raw text candidates, rasterization). Platform and CI support. Licensing note distinguishing local use from distribution.
+- [[Tesseract OCR]] — OCR engine (Apache-2.0): LSTM recognition since v4.0, 100+ languages, C++ API (`TessBaseAPI`), roles in both Agentpdf and [[PyMuPDF4LLM]] (as `tesseract_api` and `rapidtess_api` plugins). Thread-local instances, language data packs, installation guidance.
+- [[Leptonica]] — Image processing library (BSD 2-Clause): skew detection, morphology, connected components, thresholding. Both a direct Agentpdf dependency and a transitive Tesseract dependency. **Prominently distinguishes charter intent from current implementation**: Agentpdf computes skew and foreground bounds but currently discards them, so Leptonica does not yet influence OCR or output. Cross-linked to [[Agentpdf Limitations]].
+
+### Updated Content
+- [[PDF Conversion Tools]] — Added Agentpdf section under new "C++ / Compilation-Based" category; renamed `pdftotext (poppler)` to `pdftotext ([[Poppler]])`.
+- [[PDF-to-Markdown Pipeline]] — Added "Alternative: Agentpdf" section; expanded related concepts.
+- [[Recipe-Driven PDF Conversion]] — Added agent-tuned workflow connection; noted that Agentpdf's heuristics/overrides are concrete recipe instances.
+- [[Gold-Standard PDF Conversion Corpus]] — Connected Agentpdf's four-fixture test set as a small-scale implementation.
+- [[PDF Converter Licensing]] — Added Poppler (GPL-family), Leptonica (BSD 2-Clause), Tesseract (Apache-2.0), and Agentpdf (no license) rows; added deployment/distribution guidance.
+- [[Owned Markdown versus Managed Knowledge]] — Added Agentpdf as a fully local owned-Markdown example.
+- [[RapidOCR]] — Added links to [[Tesseract OCR]] and [[Leptonica]].
+- [[PyMuPDF4LLM]] — Added links to [[Tesseract OCR]] and [[Agentpdf]].
+- [[pdf2md Project]] — Added [[Agentpdf]] and [[Agent-Tuned PDF Conversion]] to related concepts.
+- [[Index]] — New "PDF Conversion — Agentpdf C++ Stack" section; expanded tag index; updated directory structure.
+- [[Log]] — Added transclusion of this entry.
+
+## Hypertextual Implementation Decisions
+
+1. **Concept extracted from implementation**: [[Agent-Tuned PDF Conversion]] abstracts the iterative inspect-adjust-rerun pattern from the specific Agentpdf codebase into a general methodology note. This allows the concept to be referenced independently of the implementation's maturity.
+
+2. **Architecture separated from limitations**: [[Agentpdf Architecture]] documents the positive design; [[Agentpdf Limitations]] catalogues the gaps. This lets researchers understand the intended design without being misled by the current gaps, and evaluate the implementation's maturity honestly.
+
+3. **Leptonica treated with deliberate care**: Three notes emphasize the distinction between charter intent (Leptonica preprocesses pages) and implemented behaviour (results computed but discarded). This prevents overclaiming and documents the exact development gap.
+
+4. **Library notes are tool-agnostic**: [[Poppler]], [[Tesseract OCR]], and [[Leptonica]] are written as general reference notes, not Agentpdf-specific appendices. They cross-link to both Agentpdf and PyMuPDF4LLM where each library appears, recognizing that these libraries are shared across the pipeline ecosystem.
+
+5. **Licensing added comprehensively**: The licensing table gained three new rows and a note about Agentpdf's missing LICENSE file. The GPL/Poppler interaction with the unlicensed Agentpdf is flagged for future resolution.
+
+6. **No code was installed or executed**: All architecture details, limitations, and library roles were verified through static code review of the local repository, not through building or running the program.
+
+## Vault State
+
+The vault now documents two complete, complementary PDF conversion toolchains:
+- **Python stack**: PyMuPDF4LLM → MuPDF + PyMuPDF Layout (GNN) + RapidOCR/ONNX Runtime + Tesseract
+- **C++ stack**: Agentpdf → Poppler + Tesseract + Leptonica (with Leptonica TBW)
+
+Both are fully local, no-cloud, no-token-cost approaches to the same problem, representing different architectural choices (Python high-level wrapper vs. C++ native binary, GNN-on-PDF-internals vs. Poppler text boxes, API-driven vs. REPL-console-driven).
+
+The vault now also documents the shared underlying libraries (Poppler, Tesseract, Leptonica) that power both tools, their licensing implications, and which parts are implemented vs. which are still under development.
+
+72 vault files (66 .md, 6 .tid). Root repository files unchanged.
